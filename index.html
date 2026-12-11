@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DukaDaftari Anza (Demo)</title>
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg: #0f172a; --card: #1e293b; --card-hover: #334155;
+  --ink: #f8fafc; --mute: #94a3b8; --line: #334155;
+  --green: #65a30d; --green-light: #84cc16; --green-bg: #1a2e05;
+  --gold: #fbbf24; --red: #ef4444; --blue: #3b82f6;
+  --radius: 16px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.5 system-ui, -apple-system, sans-serif;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+main{max-width:440px; margin:auto; padding:16px 16px 100px;}
+h1,h2,h3,p{margin:0 0 8px 0;}
+.text-green{color:var(--green-light);}
+.text-mute{color:var(--mute);}
+
+header{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;}
+.brand{font-weight:700; font-size:1.1rem; display:flex; align-items:center; gap:6px;}
+.brand span{color:var(--green-light);}
+.top-icons{display:flex; gap:8px;}
+.icon-btn{
+  width:36px; height:36px; border-radius:50%; background:var(--card);
+  display:grid; place-items:center; border:1px solid var(--line); font-size:1.2rem; cursor:pointer;
+}
+
+.stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;}
+.stat-card{background:var(--card); border-radius:var(--radius); padding:16px; border:1px solid var(--line);}
+.stat-icon{width:32px; height:32px; border-radius:8px; display:grid; place-items:center; margin-bottom:12px; font-size:1.2rem;}
+.icon-teal{background:#134e4a; color:#2dd4bf;}
+.icon-red{background:#4c1d24; color:#f87171;}
+.icon-green{background:#14532d; color:#4ade80;}
+.icon-gold{background:#422006; color:#fbbf24;}
+.stat-label{font-size:.85rem; color:var(--mute); margin-bottom:4px;}
+.stat-value{font-size:1.4rem; font-weight:700;}
+
+.goal-card{background:#111827; border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-bottom:16px; display:flex; flex-direction:column; gap:12px;}
+.goal-header{display:flex; gap:12px; align-items:center;}
+.goal-icon{width:40px; height:40px; border-radius:50%; background:var(--green-bg); color:var(--green-light); display:grid; place-items:center; font-size:1.2rem;}
+.btn-group{display:flex; gap:8px;}
+.btn-green{background:var(--green); color:#fff; border:none; padding:12px; border-radius:10px; font-weight:600; flex:1; cursor:pointer;}
+.btn-outline{background:transparent; color:var(--mute); border:1px solid var(--line); padding:12px; border-radius:10px; font-weight:600; cursor:pointer;}
+
+.menu-grid{background:var(--card); border-radius:var(--radius); padding:20px 16px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px 12px; border:1px solid var(--line); margin-bottom:16px;}
+.menu-item{display:flex; flex-direction:column; align-items:center; gap:8px; cursor:pointer; text-align:center;}
+.menu-icon{width:48px; height:48px; border-radius:12px; display:grid; place-items:center; font-size:1.4rem;}
+.menu-label{font-size:.75rem; font-weight:500;}
+
+.bg-teal{background:#134e4a; color:#2dd4bf;}
+.bg-blue{background:#1e3a8a; color:#60a5fa;}
+.bg-gold{background:#422006; color:#fbbf24;}
+.bg-purple{background:#3b0764; color:#c084fc;}
+.bg-red{background:#4c1d24; color:#f87171;}
+
+.recent-sales{background:var(--card); border-radius:var(--radius); padding:16px; border:1px solid var(--line);}
+.recent-header{display:flex; justify-content:space-between; margin-bottom:12px; font-size:.9rem;}
+.recent-header a{color:var(--green-light); text-decoration:none; font-weight:600; cursor:pointer;}
+
+.bottom-nav{position:fixed; bottom:0; left:0; right:0; background:var(--bg); border-top:1px solid var(--line); display:flex; justify-content:space-around; align-items:center; padding:8px 0 calc(8px + env(safe-area-inset-bottom)); max-width:440px; margin:0 auto; z-index:10;}
+.nav-item{display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--mute); text-decoration:none; font-size:.7rem; font-weight:600; cursor:pointer; width:60px;}
+.nav-item.active{color:var(--green-light);}
+.nav-item.fab{transform:translateY(-16px); background:var(--card); width:56px; height:56px; border-radius:50%; display:grid; place-items:center; box-shadow:0 4px 12px rgba(0,0,0,0.5); border:4px solid var(--bg);}
+.nav-item.fab span{font-size:1.5rem; margin-bottom:0;}
+.nav-item.fab .nav-text{display:none;}
+
+.card{background:var(--card); border-radius:var(--radius); padding:16px; margin-bottom:12px; border:1px solid var(--line);}
+input,select{width:100%; padding:14px; border-radius:10px; background:#0f172a; border:1px solid var(--line); color:var(--ink); margin-bottom:12px; font-size:1rem;}
+input:focus,select:focus{outline:2px solid var(--green);}
+.btn-block{width:100%; padding:16px; border-radius:12px; background:var(--green); color:#fff; border:none; font-size:1rem; font-weight:700; margin-top:8px; cursor:pointer;}
+
+#msg{text-align:center; font-weight:600; min-height:20px; margin-bottom:16px;}
+#msg.ok{color:var(--green-light);}
+#msg.err{color:var(--red);}
+.hl{outline:3px solid var(--gold) !important; outline-offset:4px; border-radius:var(--radius); position:relative; z-index:10;}
+
+#tour{position:fixed; left:16px; right:16px; bottom:90px; max-width:400px; margin:auto; background:var(--card); border:2px solid var(--green); border-radius:var(--radius); padding:20px; box-shadow:0 10px 25px rgba(0,0,0,0.5); z-index:100;}
+#tour[hidden]{display:none;}
+#tour h3{color:var(--green-light); margin-bottom:8px; font-size:1.1rem;}
+#tour p{font-size:.95rem; margin-bottom:16px;}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="tour" hidden></div>
+<script>
+const KEY = 'dukadaftari-anza-v3';
+const defaultData = () => ({
+  firstRun: true, sales: [], notes: [], streak: 0, lastRecDate: null,
+  stock: { 'Mchele': {q:25, p:2800}, 'Sukari': {q:20, p:3000}, 'Sabuni': {q:15, p:1000} }
+});
+let d = defaultData();
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if(saved) d = {...d, ...saved}; } catch(e) {}
+const save = () => localStorage.setItem(KEY, JSON.stringify(d));
+
+let view = 'login', step = -1, msg = '', msgType = 'ok';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tsh = n => 'TSh ' + n.toLocaleString('en-US');
+
+const tourSteps = [
+  { sel: '.stat-grid', txt: 'Hapa unaona muhtasari wa mauzo yako na idadi ya bidhaa zilizobaki kwenye stoo.' },
+  { sel: '.menu-grid', txt: 'Hapa ndipo unapopata vitufe vya haraka kama kuuza, kuongeza bidhaa, na kuona stoo yako.' },
+  { sel: '.nav-item.fab', txt: 'Bonyeza kitufe hiki kikubwa cha kijani kila unapotaka kurekodi mauzo mapya.' }
+];
+
+const pages = {
+  login: () => `
+    <header style="justify-content:center; margin-top:40px;"><div class="brand">DUKADAFTARI</div></header>
+    <div style="text-align:center; margin:40px 0;">
+      <h1 style="font-size:2rem; margin-bottom:8px;">Karibu DukaDaftari</h1>
+      <p class="text-mute">Rekodi mauzo na stoo kwa urahisi. Bila mtandao.</p>
+    </div>
+    <div class="card">
+      <button class="btn-block" data-a="guest">Ingia kama Mgeni (Demo)</button>
+      <p style="text-align:center; margin-top:16px; font-size:0.85rem" class="text-mute">Huhitaji namba ya simu. Data huhifadhiwa kwenye kifaa chako tu.</p>
+    </div>
+  `,
+  home: () => {
+    const total = d.sales.reduce((a, s) => a + s.t, 0);
+    return `
+    <header>
+      <div class="brand">SILVER MARKET <span>(Kuu) ⌄</span></div>
+      <div class="top-icons">
+        <div class="icon-btn">☀️</div>
+        <div class="icon-btn" data-a="tour" style="position:relative;">🔔<span style="position:absolute; top:-2px; right:-2px; background:red; color:white; border-radius:50%; font-size:10px; width:14px; height:14px; display:grid; place-items:center;">1</span></div>
+      </div>
+    </header>
+    <div style="margin-bottom:20px;">
+      <h1 style="font-size:1.6rem;">Habari za jioni, Mgeni 🌙</h1>
+      <p class="text-mute" style="font-size:0.9rem;">${new Date().toLocaleDateString('sw-TZ', {weekday:'long', day:'numeric', month:'long'})}</p>
+    </div>
+    ${msg ? `<div id="msg" class="${msgType}">${msg}</div>` : ''}
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-icon icon-teal">💵</div><div class="stat-label">Mapato (Demo)</div><div class="stat-value">${tsh(total)}</div></div>
+      <div class="stat-card"><div class="stat-icon icon-red">🛍️</div><div class="stat-label">Matumizi</div><div class="stat-value">TSh 0</div></div>
+      <div class="stat-card"><div class="stat-icon icon-green">📦</div><div class="stat-label">Zilizouzwa</div><div class="stat-value">${d.sales.length}</div></div>
+      <div class="stat-card"><div class="stat-icon icon-gold">🏷️</div><div class="stat-label">Stoki ndogo</div><div class="stat-value">${Object.values(d.stock).filter(s=>s.q<5).length}</div></div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-header"><div class="goal-icon">🎯</div><div><div style="font-weight:600; font-size:0.95rem;">Weka lengo la mauzo</div><div class="text-mute" style="font-size:0.8rem;">Fuatilia maendeleo ya mwezi huu.</div></div></div>
+      <div class="btn-group"><button class="btn-green" data-a="dummy">Weka lengo</button><button class="btn-outline" data-a="dummy">Si sasa</button></div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item" data-a="go" data-v="sell"><div class="menu-icon bg-teal">🛒</div><div class="menu-label">Mauzo mapya</div></div>
+      <div class="menu-item" data-a="go" data-v="stock"><div class="menu-icon bg-blue">➕</div><div class="menu-label">Ongeza bidhaa</div></div>
+      <div class="menu-item" data-a="dummy"><div class="menu-icon bg-gold">🧾</div><div class="menu-label">Matumizi</div></div>
+      <div class="menu-item" data-a="dummy"><div class="menu-icon bg-teal">🚚</div><div class="menu-label">Mapato</div></div>
+      <div class="menu-item" data-a="dummy"><div class="menu-icon bg-gold">📄</div><div class="menu-label">Ankara</div></div>
+      <div class="menu-item" data-a="go" data-v="stock"><div class="menu-icon bg-red">🏷️</div><div class="menu-label">Stoo</div></div>
+      <div class="menu-item" data-a="dummy"><div class="menu-icon bg-purple">👥</div><div class="menu-label">Wateja</div></div>
+      <div class="menu-item" data-a="dummy"><div class="menu-icon bg-gold">📊</div><div class="menu-label">Ripoti</div></div>
+    </div>
+    <div class="recent-sales">
+      <div class="recent-header"><span>Mauzo ya hivi karibuni</span><a data-a="go" data-v="sell">Ona zote</a></div>
+      ${d.sales.length === 0 ? `<p class="text-mute" style="font-size:0.85rem;">Hakuna mauzo bado. Bonyeza Mauzo mapya.</p>` : d.sales.slice(-3).reverse().map(s => `<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding:8px 0; font-size:0.9rem;"><span>${esc(s.n)} × ${s.q}</span><span class="text-green">${tsh(s.t)}</span></div>`).join('')}
+    </div>
+    ${nav('home')}`;
+  },
+  sell: () => `
+    <header><div class="brand">Rekodi Mauzo</div><div class="top-icons"><div class="icon-btn" data-a="go" data-v="home">✕</div></div></header>
+    ${msg ? `<div id="msg" class="${msgType}">${msg}</div>` : ''}
+    <div class="card" id="sellbox">
+      <label class="text-mute">Chagua Bidhaa</label>
+      <select id="item">${Object.entries(d.stock).filter(([n, s]) => s.q > 0).map(([n, s]) => `<option value="${esc(n)}">${esc(n)} (${tsh(s.p)}) - Zimebaki: ${s.q}</option>`).join('')}</select>
+      <label class="text-mute">Idadi</label>
+      <input id="qty" type="number" min="1" value="1" inputmode="numeric">
+      <button class="btn-block" data-a="sale">Hifadhi Mauzo</button>
+    </div>
+    ${nav('sell')}`,
+  stock: () => `
+    <header><div class="brand">Stoo Yako</div><div class="top-icons"><div class="icon-btn" data-a="go" data-v="home">✕</div></div></header>
+    ${msg ? `<div id="msg" class="${msgType}">${msg}</div>` : ''}
+    <div class="card" id="stockbox">
+      <h3 style="margin-bottom:12px;">Bidhaa Zilizopo</h3>
+      ${Object.entries(d.stock).map(([n, s]) => `<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding:10px 0;"><div><b>${esc(n)}</b><br><small class="text-mute">${tsh(s.p)}</small></div><div style="font-size:1.2rem; font-weight:700; color:${s.q < 5 ? 'var(--red)' : 'var(--green-light)'}">${s.q}</div></div>`).join('')}
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px;">Ongeza Bidhaa Mpya</h3>
+      <input id="pn" placeholder="Jina la bidhaa" autocomplete="off">
+      <input id="pq" type="number" placeholder="Idadi" inputmode="numeric">
+      <input id="pp" type="number" placeholder="Bei ya kuuza (TSh)" inputmode="numeric">
+      <button class="btn-block" data-a="add">Ongeza Bidhaa</button>
+    </div>
+    ${nav('stock')}`
+};
+
+function nav(active) {
+  return `<div class="bottom-nav">
+    <div class="nav-item ${active === 'home' ? 'active' : ''}" data-a="go" data-v="home"><span style="font-size:1.2rem;">🏠</span><span class="nav-text">Nyumbani</span></div>
+    <div class="nav-item ${active === 'stock' ? 'active' : ''}" data-a="go" data-v="stock"><span style="font-size:1.2rem;">📦</span><span class="nav-text">Bidhaa</span></div>
+    <div class="nav-item fab" data-a="go" data-v="sell"><span>🛒</span><span class="nav-text">Uza</span></div>
+    <div class="nav-item" data-a="dummy"><span style="font-size:1.2rem;">👥</span><span class="nav-text">Wateja</span></div>
+    <div class="nav-item" data-a="reset"><span style="font-size:1.2rem;">⚙️</span><span class="nav-text">Zaldi</span></div>
+  </div>`;
+}
+
+function render() {
+  $('#app').innerHTML = pages[view]();
+  const tourBox = $('#tour');
+  tourBox.hidden = step < 0;
+  if (step >= 0) {
+    document.querySelectorAll('.hl').forEach(el => el.classList.remove('hl'));
+    const current = tourSteps[step];
+    const el = document.querySelector(current.sel);
+    if(el) el.classList.add('hl');
+    tourBox.innerHTML = `<h3>Hatua ${step + 1} ya ${tourSteps.length}</h3><p>${current.txt}</p><div class="btn-group"><button class="btn-green" data-a="tnext">${step < tourSteps.length - 1 ? 'Endelea' : 'Nimeelewa'}</button><button class="btn-outline" data-a="skip" style="flex:0.5">Ruka</button></div>`;
+  }
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-a]');
+  if (!btn) return;
+  const a = btn.dataset.a;
+  msg = '';
+  const val = id => document.getElementById(id) ? document.getElementById(id).value.trim() : '';
+
+  if (a === 'guest') { if (d.firstRun) step = 0; view = 'home'; } 
+  else if (a === 'go') { view = btn.dataset.v; } 
+  else if (a === 'tour') { step = 0; view = 'home'; } 
+  else if (a === 'tnext') { step++; if (step >= tourSteps.length) { step = -1; d.firstRun = false; } } 
+  else if (a === 'skip') { step = -1; d.firstRun = false; }
+  else if (a === 'sale') {
+    const n = val('item'), q = Math.floor(Number(val('qty'))), s = d.stock[n];
+    if (!s) { msg = 'Bidhaa haipo.'; msgType = 'err'; }
+    else if (q <= 0) { msg = 'Weka idadi kuanzia 1.'; msgType = 'err'; }
+    else if (q > s.q) { msg = 'Stoo haitoshi. Zimebaki ' + s.q + '.'; msgType = 'err'; }
+    else { s.q -= q; d.sales.push({n, q, t: q * s.p, ts: Date.now()}); msg = 'Mauzo yamehifadhiwa.'; msgType = 'ok'; }
+  }
+  else if (a === 'add') {
+    const n = val('pn'), q = Number(val('pq')), p = Number(val('pp'));
+    if (!n || q <= 0 || p <= 0) { msg = 'Jaza jina, idadi na bei.'; msgType = 'err'; }
+    else { if (d.stock[n]) { d.stock[n].q += q; d.stock[n].p = p; } else { d.stock[n] = {q, p}; } msg = 'Bidhaa imeongezwa.'; msgType = 'ok'; }
+  }
+  else if (a === 'reset') { if(confirm('Futa data zote za demo?')) { d = defaultData(); view = 'login'; } }
+  else if (a === 'dummy') { msg = 'Kipengele hiki bado kinatengenezwa.'; msgType = 'ok'; }
+
+  save(); render();
+});
+render();
+if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+  </html>
